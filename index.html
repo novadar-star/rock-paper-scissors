@@ -1,55 +1,44 @@
 <!DOCTYPE html>
-<html lang ="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content= "width=device-width, initial-scale=1.0"/>
-        <link rel="icon" type="rock-paper-scissors.png" href="rock-paper-scissors.png">
-        <link rel="stylesheet" href="styles.css">
-        
-        <title>Rock Paper and Scissors</title>
-        <h2>ROCK PAPER AND SCISSORS</h2>
-        <p id="round">Pick a choice!</p>
-    </head>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rock paper scissors: Steve against the Zombie, first to 5 wins.">
+    <title>Rock Paper Scissors</title>
+    <link rel="icon" type="image/png" href="rock-paper-scissors.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main>
+        <h1>Rock Paper Scissors</h1>
+        <p class="rules">You are Steve. First to 5 wins.</p>
 
-    <body>
-    <div class="outer-container">
-        <div class ="icon">       
-           <div class="steve">  
-               <h3>👤<span id="human-score"> </span></h3>
-                <h3>STEVE</h3>
-                <img src = "./img/steve.png" style="height:80px; width:auto;">
-           </div>
-
-            <div class="zombie">
-               <h3>🧟 <span id="zombie-score"></span></h3> 
-                <h3>ZOMBIE</h3>
-                <img src = "./img/zombie.png" style="height:80px; width:auto;">
+        <section class="arena" aria-label="Score">
+            <div class="fighter">
+                <h2>Steve</h2>
+                <p class="score" id="human-score">0</p>
+                <img id="human-image" src="./img/steve.png" alt="Steve">
             </div>
-        </div>
-         <div class="result"></div>
-         <div class="finalResult"></div>
+            <div class="fighter">
+                <h2>Zombie</h2>
+                <p class="score" id="zombie-score">0</p>
+                <img id="zombie-image" src="./img/zombie.png" alt="Zombie">
+            </div>
+        </section>
 
-        <div class="container">
-            <button class="image" id="rock" onclick= "playRound(getHumanChoice('rock'), getComputerChoice())" > 
-                <img src="./img/rock.png"  >
-                <p id="label">ROCK</p>
-            </button>
-        <!-- solution so human and computer will randomize at the same time-->
+        <p class="result" role="status">Pick your move!</p>
 
-            <button class="image" id="paper" onclick= "playRound(getHumanChoice('paper'), getComputerChoice())" > 
-                <img src="./img/paper.png">
-                <p id="label">PAPER</p>
-            </button>
-     
-            <button class="image" id="scissor" onclick= "playRound(getHumanChoice('scissors'), getComputerChoice())" >
-                 <img src="./img/scissors.png ">
-                 <p id="label">SCISSORS</p>
-                </button>
-       
+        <div class="choices">
+            <button type="button" data-choice="rock"><img src="./img/rock.png" alt="">Rock</button>
+            <button type="button" data-choice="paper"><img src="./img/paper.png" alt="">Paper</button>
+            <button type="button" data-choice="scissors"><img src="./img/scissors.png" alt="">Scissors</button>
         </div>
 
-    </div>
-        
-    <script src="game.js" async defer></script>
-    </body>
+        <button type="button" id="again" hidden>Play again</button>
+    </main>
+    <script src="game.js"></script>
+</body>
 </html>
