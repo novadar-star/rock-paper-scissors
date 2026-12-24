@@ -1,85 +1,78 @@
-const zombieResult =  document.querySelector(".zombie img")
-const humanResult = document.querySelector(".steve img")
-const Img = ["./img/rock.png", "./img/paper.png", "./img/scissors.png"]
-let humanScore=0;
+const WINNING_SCORE = 5;
+const CHOICES = ["rock", "paper", "scissors"];
+const BEATS = { rock: "scissors", paper: "rock", scissors: "paper" };
+
+const humanScoreEl = document.querySelector("#human-score");
+const zombieScoreEl = document.querySelector("#zombie-score");
+const humanImage = document.querySelector("#human-image");
+const zombieImage = document.querySelector("#zombie-image");
+const result = document.querySelector(".result");
+const choiceButtons = document.querySelectorAll("[data-choice]");
+const againButton = document.querySelector("#again");
+
+let humanScore = 0;
 let zombieScore = 0;
-let result = " ";
-let finalResult = "";
 
-function getHumanChoice(image) {
-  humanChoice = image; //this is the class of the human
-  switch(humanChoice){
-    case "rock":
-        humanResult.src = Img[0];
-        return "rock";
-    case "paper":
-         humanResult.src = Img[1];
-        return "paper";
-    case "scissors":
-        humanResult.src = Img[2];
-        return "scissors"
-  }
+function getComputerChoice() {
+    return CHOICES[Math.floor(Math.random() * CHOICES.length)];
 }
 
-function getComputerChoice(){
-    let index =  Math.floor(Math.random() * 3);
-    switch(index){
-        case 0:
-             zombieResult.src = Img[0];
-            return "rock";
-        case 1:
-             zombieResult.src = Img[1];
-            return "paper"
-        case 2:
-             zombieResult.src = Img[2];
-            return "scissors";
-    }
-    
+function showPicture(image, name, label) {
+    image.src = `./img/${name}.png`;
+    image.alt = label;
 }
-function playRound(humanChoice, computerChoice){
-    if(humanChoice === "rock" && computerChoice === "scissors" || 
-        humanChoice === "paper" && computerChoice === "rock" ||
-        humanChoice === "scissors" && computerChoice ==="paper" ){
-        result = `You won! ${humanChoice} beats ${computerChoice}`;
+
+function showScores() {
+    humanScoreEl.textContent = humanScore;
+    zombieScoreEl.textContent = zombieScore;
+}
+
+function playRound(humanChoice, computerChoice) {
+    showPicture(humanImage, humanChoice, `Steve picked ${humanChoice}`);
+    showPicture(zombieImage, computerChoice, `Zombie picked ${computerChoice}`);
+
+    if (humanChoice === computerChoice) {
+        result.textContent = `It's a tie! You both picked ${humanChoice}.`;
+    } else if (BEATS[humanChoice] === computerChoice) {
         humanScore++;
-    }
-    if(computerChoice === "rock" && humanChoice === "scissors" ||
-    computerChoice === "paper" && humanChoice === "rock" ||
-    computerChoice === "scissors" && humanChoice === "paper"){
-     
-        result= `You lost! ${computerChoice} beats ${humanChoice}`;
+        result.textContent = `You won! ${sentence(humanChoice, computerChoice)}`;
+    } else {
         zombieScore++;
+        result.textContent = `You lost! ${sentence(computerChoice, humanChoice)}`;
     }
-    if(computerChoice === "rock" && humanChoice === "rock" ||
-    computerChoice === "paper" && humanChoice === "paper" ||
-    computerChoice === "scissors" && humanChoice === "scissors"){
-        result = "Its a tie!";
-    }
-    
-    document.getElementById("zombie-score").innerHTML = zombieScore;
-    document.getElementById("human-score").innerHTML = humanScore;
-    document.querySelector(".result").textContent = result;
-   
+
+    showScores();
+    if (humanScore === WINNING_SCORE || zombieScore === WINNING_SCORE) endGame();
 }
 
-//goes for unlimited round
-function playGame(){
-    for(let i=0; i<=5; i++){
-        playRound(humanChoice, computerChoice)
-    }
-    winner();
-}
-playGame();
- //cant display
-function winner(){
-         if(zombieScore === 5){
-            finalResult = `ZOMBIE WON`;
-         }
-         else if (humanScore === 5){
-            finalResult = `HUMAN WON`;
-         }  
-      
-         
-        document.querySelector(".finalResult").textContent= finalResult;
+// "Rock beats scissors", but "Scissors beat paper"
+function sentence(winner, loser) {
+    const verb = winner === "scissors" ? "beat" : "beats";
+    return `${winner[0].toUpperCase()}${winner.slice(1)} ${verb} ${loser}.`;
 }
 
+function endGame() {
+    const winner = humanScore > zombieScore ? "Steve wins" : "The Zombie wins";
+    const high = Math.max(humanScore, zombieScore);
+    const low = Math.min(humanScore, zombieScore);
+    result.textContent = `${winner} the game, ${high} to ${low}!`;
+    choiceButtons.forEach((button) => (button.disabled = true));
+    againButton.hidden = false;
+    againButton.focus();
+}
+
+function resetGame() {
+    humanScore = 0;
+    zombieScore = 0;
+    showScores();
+    showPicture(humanImage, "steve", "Steve");
+    showPicture(zombieImage, "zombie", "Zombie");
+    result.textContent = "Pick your move!";
+    choiceButtons.forEach((button) => (button.disabled = false));
+    againButton.hidden = true;
+}
+
+choiceButtons.forEach((button) =>
+    button.addEventListener("click", () => playRound(button.dataset.choice, getComputerChoice())),
+);
+againButton.addEventListener("click", resetGame);
